@@ -52,7 +52,6 @@
 						<div class="col-sm-6">
 
 							<a href="#addEmployeeModal" class="btn btn-success" data-toggle="modal"><i class="material-icons">&#xE147;</i> <span>Ajouter nouveau cours</span></a>
-							<a href="#deleteEmployeeModal" class="btn btn-danger" data-toggle="modal"><i class="material-icons">&#xE15C;</i> <span>Delete</span></a>
 						</div>
 					</div>
 				</div>
@@ -90,12 +89,7 @@
 						<td>" . $row['nbrm_participant'] . "</td>
 						<td>
 							<a href='#editEmployeeModal' class='edit' data-toggle='modal'><i class='material-icons' data-toggle='tooltip' title='Edit'>&#xE254;</i></a>
-
-<form action = 'deleteRow.php' method='POST'>
-
-<input type='hidden' name='id' value='" . $row['id'] . "'>
-							<button href='' class='' ><i class='material-icons' title='Delete'>&#xE872;</i></button>
-</form>
+							<a href='deleteRow.php?id=".$row['id']."' ><i class='material-icons' data-toggle='tooltip' title='Delete'>&#xE872;</i></a>
 						</td>
 					</tr>  ";
 						}
@@ -110,7 +104,7 @@
 	<div id="addEmployeeModal" class="modal fade">
 		<div class="modal-dialog">
 			<div class="modal-content">
-				<form action="add.php" method="POST">
+				<form action="addCours.php" method="POST">
 					<div class="modal-header">
 						<h4 class="modal-title">Add Employee</h4>
 						<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
@@ -185,27 +179,6 @@
 			</div>
 		</div>
 	</div>
-	<!-- Delete Modal HTML -->
-	<div id="deleteEmployeeModal" class="modal fade">
-		<div class="modal-dialog">
-			<div class="modal-content">
-				<form>
-					<div class="modal-header">
-						<h4 class="modal-title">Delete Employee</h4>
-						<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-					</div>
-					<div class="modal-body">
-						<p>Are you sure you want to delete these Records?</p>
-						<p class="text-warning"><small>This action cannot be undone.</small></p>
-					</div>
-					<div class="modal-footer">
-						<input type="button" class="btn btn-default" data-dismiss="modal" value="Cancel">
-						<input type="submit" class="btn btn-danger" value="Delete">
-					</div>
-				</form>
-			</div>
-		</div>
-	</div>
 	<!-- second table -->
 
 	<div class="container-xl">
@@ -219,7 +192,6 @@
 						<div class="col-sm-6">
 
 							<a href="#addEmployeeModal" class="btn btn-success" data-toggle="modal"><i class="material-icons">&#xE147;</i> <span>Ajouter nouveau cours</span></a>
-							<a href="#deleteEmployeeModal" class="btn btn-danger" data-toggle="modal"><i class="material-icons">&#xE15C;</i> <span>Delete</span></a>
 						</div>
 					</div>
 				</div>
@@ -260,9 +232,7 @@
 						<td>" . $row['etat'] . "</td>
 						<td>
 							<a href='#editEmployeeModal' class='edit' data-toggle='modal'><i class='material-icons' data-toggle='tooltip' title='Edit'>&#xE254;</i></a>
-<form action = 'deleteRow.php' method='POST'>
-							<a href='' class='' ><i class='material-icons' title='Delete'>&#xE872;</i></a>
-</form>
+							<a href='deleteRow.php?id=".$row['id']."' ><i class='material-icons' data-toggle='tooltip' title='Delete'>&#xE872;</i></a>
 						</td>
 					</tr>  ";
 						}
@@ -284,19 +254,24 @@
 					</div>
 					<div class="modal-body">
 						<div class="form-group">
-							<label>Name</label>
+							<label>Nom</label>
 							<input type="text" class="form-control" required>
 						</div>
 						<div class="form-group">
-							<label>Email</label>
+							<label>Type</label>
 							<input type="email" class="form-control" required>
 						</div>
 						<div class="form-group">
-							<label>Address</label>
+							<label>Quantite</label>
 							<textarea class="form-control" required></textarea>
 						</div>
 						<div class="form-group">
-							<label>Phone</label>
+							<label>Disponible</label>
+							<input type="text" class="form-control" required>
+						</div>
+
+						<div class="form-group">
+							<label>Etat</label>
 							<input type="text" class="form-control" required>
 						</div>
 					</div>
@@ -338,27 +313,6 @@
 					<div class="modal-footer">
 						<input type="button" class="btn btn-default" data-dismiss="modal" value="Cancel">
 						<input type="submit" class="btn btn-info" value="Save">
-					</div>
-				</form>
-			</div>
-		</div>
-	</div>
-	<!-- Delete Modal HTML -->
-	<div id="deleteEmployeeModal" class="modal fade">
-		<div class="modal-dialog">
-			<div class="modal-content">
-				<form action="delete.php" method="POST">
-					<div class="modal-header">
-						<h4 class="modal-title">Delete Employee</h4>
-						<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-					</div>
-					<div class="modal-body">
-						<p>Are you sure you want to delete these Records?</p>
-						<p class="text-warning"><small>This action cannot be undone.</small></p>
-					</div>
-					<div class="modal-footer">
-						<input type="button" class="btn btn-default" data-dismiss="modal" value="Cancel">
-						<input type="submit" class="btn btn-danger" value="Delete">
 					</div>
 				</form>
 			</div>

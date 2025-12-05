@@ -1,0 +1,34 @@
+form{
+    position: absolute;
+   background-color: #f6f6f6;
+   width: 25vw;
+   padding: 10px;
+   align-self: center;
+}
+form div{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+input{
+    padding: 10px;
+    margin: 10px;
+    display: inline-block;
+}
+button{
+    background: greenyellow;
+    padding: 8px;
+    font-size: 24px;
+    border: none;
+}
+.editpage{
+    position: absolute;
+top: 0;
+left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #0007;
+    display: flex;
+    justify-content: center;align-items: center;
+
+}

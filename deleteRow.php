@@ -1,6 +1,8 @@
 
 <?php
-require "connexion.php";
+include "connexion.php";
+$s = "DELETE FROM assosiation WHERE cour_id = '".$_GET['id']."'";
+$conn->query($s);
 $sql = "DELETE FROM cours WHERE id='".$_GET['id']."' ";
 $conn->query($sql);
 header("Location: index.php"); 

@@ -148,34 +148,36 @@
 	<div id="editEmployeeModal" class="modal fade">
 		<div class="modal-dialog">
 			<div class="modal-content">
-				<form>
-					<div class="modal-header">
-						<h4 class="modal-title">Edit Employee</h4>
-						<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-					</div>
-					<div class="modal-body">
-						<div class="form-group">
-							<label>Name</label>
-							<input type="text" class="form-control" required>
-						</div>
-						<div class="form-group">
-							<label>Email</label>
-							<input type="email" class="form-control" required>
-						</div>
-						<div class="form-group">
-							<label>Address</label>
-							<textarea class="form-control" required></textarea>
-						</div>
-						<div class="form-group">
-							<label>Phone</label>
-							<input type="text" class="form-control" required>
-						</div>
-					</div>
-					<div class="modal-footer">
-						<input type="button" class="btn btn-default" data-dismiss="modal" value="Cancel">
-						<input type="submit" class="btn btn-info" value="Save">
-					</div>
-				</form>
+<form action="editEq.php" method="POST">
+    <input type="hidden" name="id" value="<?php $row['id']; ?>">
+
+    <div class="form-group">
+        <label>Nom</label>
+        <input type="text" name="nom" class="form-control" required>
+    </div>
+
+    <div class="form-group">
+        <label>Type</label>
+        <input type="text" name="type" class="form-control" required>
+    </div>
+
+    <div class="form-group">
+        <label>Quantite</label>
+        <input type="number" name="quantite" class="form-control" required>
+    </div>
+
+    <div class="form-group">
+        <label>Disponible</label>
+        <input type="text" name="disponible" class="form-control" required>
+    </div>
+
+    <div class="form-group">
+        <label>Etat</label>
+        <input type="text" name="etat" class="form-control" required>
+    </div>
+
+    <input type="submit" value="Save" class="btn btn-primary">
+</form>
 			</div>
 		</div>
 	</div>
@@ -190,8 +192,7 @@
 							<h2>Manage <b>Equipement</b></h2>
 						</div>
 						<div class="col-sm-6">
-
-							<a href="#addEmployeeModal" class="btn btn-success" data-toggle="modal"><i class="material-icons">&#xE147;</i> <span>Ajouter nouveau cours</span></a>
+							<a href="#addEquipementeModal" class="btn btn-success" data-toggle="modal"><i class="material-icons">&#xE147;</i> <span>Ajouter nouveau cours</span></a>
 						</div>
 					</div>
 				</div>
@@ -231,8 +232,9 @@
 						<td>" . $dis . "</td>
 						<td>" . $row['etat'] . "</td>
 						<td>
-							<a href='#editEmployeeModal' class='edit' data-toggle='modal'><i class='material-icons' data-toggle='tooltip' title='Edit'>&#xE254;</i></a>
-							<a href='deleteRow.php?id=".$row['id']."' ><i class='material-icons' data-toggle='tooltip' title='Delete'>&#xE872;</i></a>
+
+							<a href='editEqForm.php?id=".$row['id']. "' class='btn btn-info'><i class='material-icons' data-toggle='tooltip' title='Edit'>&#xE254;</i></a>
+							<a href='deleteERow.php?id=".$row['id']."' ><i class='material-icons' data-toggle='tooltip' title='Delete'>&#xE872;</i></a>
 						</td>
 					</tr>  ";
 						}
@@ -244,42 +246,48 @@
 		</div>
 	</div>
 	<!-- Edit Modal HTML -->
-	<div id="addEmployeeModal" class="modal fade">
+	<div id="addEquipementeModal" class="modal fade">
 		<div class="modal-dialog">
-			<div class="modal-content">
-				<form>
-					<div class="modal-header">
-						<h4 class="modal-title">Add Employee</h4>
-						<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-					</div>
-					<div class="modal-body">
-						<div class="form-group">
-							<label>Nom</label>
-							<input type="text" class="form-control" required>
-						</div>
-						<div class="form-group">
-							<label>Type</label>
-							<input type="email" class="form-control" required>
-						</div>
-						<div class="form-group">
-							<label>Quantite</label>
-							<textarea class="form-control" required></textarea>
-						</div>
-						<div class="form-group">
-							<label>Disponible</label>
-							<input type="text" class="form-control" required>
-						</div>
+	<form action="addEq.php" method="POST">
+	  <div class="modal-content">
+		<div class="modal-header">
+			<h4 class="modal-title">Add Employee</h4>
+			<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+		</div>
 
-						<div class="form-group">
-							<label>Etat</label>
-							<input type="text" class="form-control" required>
-						</div>
-					</div>
-					<div class="modal-footer">
-						<input type="button" class="btn btn-default" data-dismiss="modal" value="Cancel">
-						<input type="submit" class="btn btn-success" value="Add">
-					</div>
-				</form>
+		<div class="modal-body">
+			<div class="form-group">
+				<label>Nom</label>
+				<input type="text" class="form-control" name="eqname" required>
+			</div>
+
+			<div class="form-group">
+				<label>Type</label>
+				<input type="text" class="form-control" name="type" required>
+			</div>
+
+			<div class="form-group">
+				<label>Quantite</label>
+<input type="number" name="quantite" id="">
+			</div>
+
+			<div class="form-group">
+				<label>Disponible</label>
+				<input type="text" class="form-control" name="disponible" required>
+			</div>
+
+			<div class="form-group">
+				<label>Etat</label>
+				<input type="text" class="form-control" name="etat" required>
+			</div>
+		</div>
+
+		<div class="modal-footer">
+			<input type="button" class="btn btn-default" data-dismiss="modal" value="Cancel">
+			<input type="submit" class="btn btn-success" value="Add">
+		</div>
+	</div>
+</form>
 			</div>
 		</div>
 	</div>
